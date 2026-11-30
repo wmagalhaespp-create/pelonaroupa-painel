@@ -392,7 +392,7 @@
   }
 
   function renderFunil(){
-    var ks=st.camp==='todas'?['A','B','C']:[st.camp],f={lpv:0,atc:0,ic:0,pur:0};
+    var ks=st.camp==='todas'?D.campanhas.map(function(c){return c.k}):[st.camp],f={lpv:0,atc:0,ic:0,pur:0};
     Object.keys(D.metaByDay).forEach(function(d){var m=D.metaByDay[d];ks.forEach(function(k){if(m[k]){f.lpv+=m[k].lpv;f.atc+=m[k].atc;f.ic+=m[k].ic;f.pur+=m[k].pur}})});
     var max=f.lpv||1;
     function step(l,v,base){var p=Math.max(Math.round(v/max*100),3);var pct=base?Math.round(v/base*100)+'%':'';return '<div class="fstep"><div>'+l+'</div><div class="ftrack"><div class="fbar" style="width:'+p+'%">'+pct+'</div></div><div class="fv">'+v+'</div></div>'}
