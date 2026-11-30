@@ -235,7 +235,7 @@
   function fmtEixo(v,u){if(u==='money')return 'R$'+Math.round(v);if(u==='x')return (Math.round(v*10)/10)+'x';if(u==='pct')return Math.round(v)+'%';return Math.round(v)}
 
   // meta por dia (soma campanhas)
-  function mDia(d,camp){var m=D.metaByDay[d],o={g:0,imp:0,lc:0,lpv:0,atc:0,ic:0,pur:0,v:0};if(!m)return o;var ks=camp==='todas'?['A','B','C']:[camp];ks.forEach(function(k){var e=m[k];if(e){o.g+=e.g||0;o.imp+=e.imp||0;o.lc+=e.lc||0;o.lpv+=e.lpv||0;o.atc+=e.atc||0;o.ic+=e.ic||0;o.pur+=e.pur||0;o.v+=e.v||0}});return o}
+  function mDia(d,camp){var m=D.metaByDay[d],o={g:0,imp:0,lc:0,lpv:0,atc:0,ic:0,pur:0,v:0};if(!m)return o;var ks=camp==='todas'?D.campanhas.map(function(c){return c.k}):[camp];ks.forEach(function(k){var e=m[k];if(e){o.g+=e.g||0;o.imp+=e.imp||0;o.lc+=e.lc||0;o.lpv+=e.lpv||0;o.atc+=e.atc||0;o.ic+=e.ic||0;o.pur+=e.pur||0;o.v+=e.v||0}});return o}
   function iDia(d){var o={venda:0,ped:0,kick:0};D.inkOrders.forEach(function(r){if(r.d===d){o.venda+=r.valor;o.ped++;o.kick+=r.kick}});return o}
   function val(d,camp,k){var m=mDia(d,camp),ik=iDia(d);
     switch(k){
