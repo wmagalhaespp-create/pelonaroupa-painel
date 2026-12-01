@@ -53,6 +53,13 @@
   @media(max-width:640px){#score2{grid-template-columns:repeat(2,1fr)}}
   .scper{font-size:13px;color:var(--ink3);margin:0 0 10px;font-weight:600}
   .scper b{color:var(--ink)}
+  .resultado{border-radius:12px;padding:15px 18px;margin:0 0 22px;background:var(--real)}
+  .resultado.neg{border:1px solid var(--neg)}
+  .resultado.pos{border:1px solid var(--pos)}
+  .rlbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3)}
+  .rval{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;margin:3px 0 1px;line-height:1.1}
+  .resultado.neg .rval{color:var(--neg)} .resultado.pos .rval{color:var(--pos)}
+  .rsub{font-size:13px;color:var(--ink2)}
   .col{background:var(--surf);border:1px solid var(--linha);border-radius:12px;padding:14px}
   .col h3{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3)}
   .kpi{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--linha);font-size:14px;gap:8px}
@@ -138,6 +145,8 @@
       <div class="score" id="score2"></div>
       <p class="nota" id="econota"></p>
     </div>
+
+    <div class="resultado" id="resultado"></div>
 
     <h2>1. Linha do tempo</h2>
     <div class="card">
@@ -404,6 +413,10 @@
     document.getElementById('score2').innerHTML=t('Venda (c/ frete)',brl0(o.total),'o que o cliente pagou')+t('Frete',brl0(o.frete),'vai pro envio')+t('Fica com a Reserva',brl0(reserva),'produção + comissão')+t('Sua margem',brl0(o.kick),'o que sobra pra loja');
     var tot=o.total||1;
     document.getElementById('econota').innerHTML='De cada R$ 100 que o cliente paga: <b>R$ '+Math.round(o.frete/tot*100)+'</b> é frete, <b>R$ '+Math.round(reserva/tot*100)+'</b> fica com a Reserva (produção e comissão da impressão) e <b>R$ '+Math.round(o.kick/tot*100)+'</b> é a sua margem.';
+    var gasto=somaMeta(r.ini,r.fim,st.camp).g, resultado=o.kick-gasto, neg=resultado<0;
+    var rb=document.getElementById('resultado');
+    if(rb){rb.className='resultado '+(neg?'neg':'pos');
+      rb.innerHTML='<div class="rlbl">Resultado do anúncio <span style="opacity:.6;font-weight:400;text-transform:none">sua margem (R$ '+Math.round(o.kick)+') menos o que gastou em anúncio (R$ '+Math.round(gasto)+')</span></div><div class="rval">'+(neg?'-':'')+brl0(Math.abs(resultado))+'</div><div class="rsub">'+(neg?'no período, o anúncio ainda não se paga: custou mais que a margem que entrou':'o anúncio se pagou e ainda sobrou')+'</div>';}
   }
 
   function renderNarr(){
