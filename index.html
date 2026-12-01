@@ -51,6 +51,8 @@
   .ecolbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin:0 0 8px}
   #score2{grid-template-columns:repeat(4,1fr);margin-bottom:8px}
   @media(max-width:640px){#score2{grid-template-columns:repeat(2,1fr)}}
+  .scper{font-size:13px;color:var(--ink3);margin:0 0 10px;font-weight:600}
+  .scper b{color:var(--ink)}
   .col{background:var(--surf);border:1px solid var(--linha);border-radius:12px;padding:14px}
   .col h3{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3)}
   .kpi{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--linha);font-size:14px;gap:8px}
@@ -128,6 +130,7 @@
       <span class="lab">Campanha:</span><span id="campanha" style="display:flex;gap:6px;flex-wrap:wrap"></span>
     </div>
 
+    <div class="scper" id="scper"></div>
     <div class="score" id="score"></div>
 
     <div class="eco">
@@ -387,6 +390,7 @@
 
   function renderScore(){
     var r=range(st.per),m=somaMeta(r.ini,r.fim,st.camp),ik=somaInk(r.ini,r.fim);
+    var sp=document.getElementById('scper');if(sp)sp.innerHTML='Números de <b>'+ddmm(r.ini)+'</b> a <b>'+ddmm(r.fim)+'</b>'+(st.camp!=='todas'?' · campanha <b>'+campName(st.camp)+'</b>':'')+'.';
     var roas=m.g?ik.venda/m.g:0, tk=ik.ped?ik.venda/ik.ped:0;
     function t(l,v){return '<div class="sc"><div class="scv">'+v+'</div><div class="scl">'+l+'</div></div>'}
     document.getElementById('score').innerHTML=t('Gasto',brl0(m.g))+t('Venda real',brl0(ik.venda))+t('ROAS real',xx(roas))+t('Pedidos',ik.ped)+t('Ticket',brl0(tk))+t('Margem real',brl0(ik.kick));
