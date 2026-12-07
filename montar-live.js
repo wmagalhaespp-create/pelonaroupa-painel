@@ -96,6 +96,8 @@ const otms = [
   { d: "2026-11-26", tipo: "m", camp: "*", quem: "RISE", txt: "Pausamos a campanha de Golden." },
   { d: "2026-11-29", tipo: "m", camp: "*", quem: "RISE", txt: "Reduzimos a verba da Salsicha de R$ 90 para R$ 70 por dia." },
   { d: "2026-11-30", tipo: "m", camp: "*", quem: "RISE", txt: "Pausamos as campanhas de teste e de vídeos da Salsicha." },
+  { d: "2026-12-02", tipo: "m", camp: "*", quem: "RISE", txt: "A oferta mudou: a camiseta passou de R$ 89 para R$ 109; comprando 2 ou mais, sai por R$ 99,90 cada, com frete grátis." },
+  { d: "2026-12-03", tipo: "m", camp: "*", quem: "RISE", txt: "Novas campanhas de remarketing no ar: uma de Yorkshire e uma de Golden + Salsicha." },
 ];
 
 (async () => {
