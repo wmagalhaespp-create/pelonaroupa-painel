@@ -89,14 +89,14 @@ const otms = [
   { d: "2026-11-22", tipo: "m", camp: "*", quem: "RISE", txt: "Subimos a verba da Salsicha de R$ 30 para R$ 90 por dia, por ser a única que vendeu." },
   { d: "2026-11-22", tipo: "m", camp: "*", quem: "RISE", txt: "Pausamos as campanhas de Raças e de Fim de ano para concentrar a verba no que vendia." },
   { d: "2026-11-23", tipo: "m", camp: "*", quem: "RISE", txt: "Atualizamos as estampas da Salsicha: 22 entraram e 19 saíram, passando de 48 para 51." },
-  { d: "2026-11-23", tipo: "m", camp: "*", quem: "RISE", txt: "A camiseta subiu de R$ 119 para R$ 129 na vitrine." },
+  { d: "2026-11-23", tipo: "o", camp: "*", quem: "RISE", txt: "A camiseta subiu de R$ 119 para R$ 129 na vitrine." },
   { d: "2026-11-23", tipo: "m", camp: "*", quem: "RISE", txt: "Lançamos as campanhas de Golden, Yorkshire e Shih Tzu, cada uma com R$ 50 por dia." },
   { d: "2026-11-26", tipo: "m", camp: "*", quem: "RISE", txt: "Enxugamos cada raça só com as estampas campeãs (Salsicha 34, Golden/Yorkshire/Shih Tzu 24)." },
   { d: "2026-11-26", tipo: "m", camp: "*", quem: "RISE", txt: "Criamos uma campanha de teste com 25 estampas novas e uma só com vídeos da Salsicha, R$ 30 por dia cada." },
   { d: "2026-11-26", tipo: "m", camp: "*", quem: "RISE", txt: "Pausamos a campanha de Golden." },
   { d: "2026-11-29", tipo: "m", camp: "*", quem: "RISE", txt: "Reduzimos a verba da Salsicha de R$ 90 para R$ 70 por dia." },
   { d: "2026-11-30", tipo: "m", camp: "*", quem: "RISE", txt: "Pausamos as campanhas de teste e de vídeos da Salsicha." },
-  { d: "2026-12-02", tipo: "m", camp: "*", quem: "RISE", txt: "A oferta mudou: a camiseta passou de R$ 89 para R$ 109; comprando 2 ou mais, sai por R$ 99,90 cada, com frete grátis." },
+  { d: "2026-12-02", tipo: "o", camp: "*", quem: "RISE", txt: "A oferta mudou: a camiseta passou de R$ 89 para R$ 109; comprando 2 ou mais, sai por R$ 99,90 cada, com frete grátis." },
   { d: "2026-12-03", tipo: "m", camp: "*", quem: "RISE", txt: "Novas campanhas de remarketing no ar: uma de Yorkshire e uma de Golden + Salsicha." },
 ];
 
